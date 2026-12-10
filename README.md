@@ -93,46 +93,34 @@ F H <BR>
 
 ```
 from collections import defaultdict
-import networkx as nx
-import matplotlib.pyplot as plt
 
-graph=defaultdict(list)
-G=nx.Graph()
-nodes,edges=map(int,input().split())
-for i in range(edges):
-    u,v=map(str,input().split())
-    graph[u].append(v)
-    graph[v].append(u)
-    G.add_edge(u,v)
-fig, ax = plt.subplots()
-pos = nx.spring_layout(G)
-
-nx.draw_networkx_nodes(G, pos, ax=ax, node_color="lightblue", node_size=2000)
-nx.draw_networkx_edges(G, pos, ax=ax, edge_color="red", width=2)
-nx.draw_networkx_labels(G, pos, ax=ax)
-
-plt.show()
-print(graph)
-
-#Depth First Search
 def dfs(graph, start, visited, path):
     path.append(start)
     visited[start] = True
 
     for neighbour in graph[start]:
-        if not visited[neighbour]:
+        if visited[neighbour] == False:
             dfs(graph, neighbour, visited, path)
+            visited[neighbour] = True
 
     return path
 
-# input start node
-start = input()
 
-path = []
+graph = defaultdict(list)
+
+n, e = map(int, input().split())
+
+for i in range(e):
+    u, v = map(str, input().split())
+    graph[u].append(v)
+    graph[v].append(u)
+
+start = 'A'
 visited = defaultdict(bool)
-traversepath = dfs(graph, start, visited, path)
-print("Depth First Search:")
-print(traversepath)
+path = []
+
+traversedpath = dfs(graph, start, visited, path)
+print(traversedpath)
 ```
 
 <h3>Output:</h3>
